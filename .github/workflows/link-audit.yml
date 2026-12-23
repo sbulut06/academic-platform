@@ -1,7 +1,7 @@
 name: Official source link audit
 on:
   schedule:
-    - cron: '25 5 * * 1'
+    - cron: '30 5 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
