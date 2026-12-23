@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "academic-platform",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
