@@ -1,7 +1,8 @@
 name: Official source link audit
 on:
   schedule:
-    - cron: '30 5 * * 1'
+    - cron: '30 7 * * 1'
+      timezone: 'Europe/Helsinki'
   workflow_dispatch:
 permissions:
   contents: read
