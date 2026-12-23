@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Academic Compass — an independent, free and ad-free academic opportunities prototype.">
+<title>Academic Compass · Free Academic Opportunities</title>
+<style>
+:root{color-scheme:light;--green:#153d34;--text:#19352e;--muted:#60766c;--line:#dce7df}*{box-sizing:border-box}body{margin:0;background:#f6f8f6;color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}header,main,footer{max-width:1180px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}a{color:inherit}button,input,select{font:inherit;border:1px solid #c8d6cf;border-radius:10px;padding:11px 13px;background:#fff;color:inherit}button{cursor:pointer}button:hover,button.active{background:#dcece4}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c38d2d;outline-offset:2px}nav{display:flex;flex-wrap:wrap;gap:8px}.hero{background:var(--green);color:white;border-radius:22px;padding:clamp(25px,5vw,60px)}.hero p{color:#d8e9df;max-width:700px}.eyebrow{font-size:12px;letter-spacing:1.6px;text-transform:uppercase}h1{font-size:clamp(32px,5vw,58px);line-height:1.1;margin:13px 0}h2{font-size:23px}.notice{padding:14px 17px;background:#fff0cd;border-radius:10px;color:#614512;margin:20px 0}.filters{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.filters input{flex:1;min-width:190px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:15px}.card{display:flex;flex-direction:column;gap:11px;background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.card h3{margin:0;font-size:20px}.muted{color:var(--muted);font-size:14px}.tag{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#476357}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.profile{max-width:580px}.profile label{display:block;margin:13px 0}.profile input,.profile select{display:block;width:100%;margin-top:5px}footer{margin-top:35px;border-top:1px solid var(--line)}[hidden]{display:none!important}@media(max-width:550px){nav button{padding:8px}header,main,footer{padding:14px}}
+</style>
+</head>
+<body>
+<header><strong>◈ Academic Compass</strong><nav aria-label="Primary navigation"><button id="discover" type="button"></button><button id="saved" type="button"></button><button id="profile" type="button"></button><button id="lang" type="button" aria-label="Switch language">FI</button></nav></header>
+<main>
+<section class="hero"><div class="eyebrow" id="eyebrow"></div><h1 id="headline"></h1><p id="intro"></p></section>
+<p class="notice" id="notice"></p>
+<section id="listing"><div class="filters"><input id="q" type="search"><select id="category" aria-label="Opportunity category"></select><select id="country" aria-label="Country"></select></div><h2 id="results" aria-live="polite"></h2><div class="grid" id="cards"></div></section>
+<section id="profilePanel" hidden class="profile"><h2 id="profileTitle"></h2><form id="form"><label><span id="nameLabel"></span><input id="name" autocomplete="name"></label><label><span id="fieldLabel"></span><input id="field"></label><label><span id="stageLabel"></span><select id="stage"><option value="doctoral">Doctoral researcher</option><option value="master">Master's student</option><option value="postdoc">Postdoctoral researcher</option></select></label><button id="saveProfile" type="submit"></button> <button id="clear" type="button"></button></form><p class="muted" id="privacy"></p></section>
+</main><footer><strong>Academic Compass</strong><p id="footerText" class="muted"></p></footer>
+<script>
+'use strict';
+const T={
+en:{discover:'Discover',saved:'My journey',profile:'Profile',eyebrow:'Independent academic initiative · Finland',headline:'Your next academic opportunity starts here.',intro:'Explore funding, conferences, research mobility and academic careers. Free access, no advertisements.',notice:'Prototype only. All listings below are fictional examples, NOT verified or open calls.',search:'Search opportunities',all:'All categories',countries:'All countries',results:'Opportunities',save:'Save',remove:'Remove',applied:'Applied',notApplied:'Mark applied',profileTitle:'Your academic profile',nameLabel:'Name',fieldLabel:'Research field',stageLabel:'Career stage',saveProfile:'Save profile',clear:'Clear local data',privacy:'Your profile and saved items stay in this browser only. No account or server is connected. Do not enter sensitive personal information.',footerText:'Independent prototype founded by Selçuk Bulut. Not affiliated with or endorsed by any university.',empty:'No matching opportunities.',demo:'DEMO · Not a real call',doctoral:'Doctoral researcher',master:"Master's student",postdoc:'Postdoctoral researcher'},
+fi:{discover:'Selaa',saved:'Oma polku',profile:'Profiili',eyebrow:'Riippumaton akateeminen hanke · Suomi',headline:'Seuraava akateeminen mahdollisuutesi alkaa tästä.',intro:'Tutustu rahoitukseen, konferensseihin, tutkijaliikkuvuuteen ja akateemisiin uriin. Maksuton ja mainokseton.',notice:'Vain prototyyppi. Kaikki alla olevat ilmoitukset ovat kuvitteellisia esimerkkejä, EIVÄT avoimia hakuja.',search:'Etsi mahdollisuuksia',all:'Kaikki kategoriat',countries:'Kaikki maat',results:'Mahdollisuudet',save:'Tallenna',remove:'Poista',applied:'Haettu',notApplied:'Merkitse haetuksi',profileTitle:'Akateeminen profiilisi',nameLabel:'Nimi',fieldLabel:'Tutkimusala',stageLabel:'Uravaihe',saveProfile:'Tallenna profiili',clear:'Tyhjennä paikalliset tiedot',privacy:'Profiili ja tallennukset säilyvät vain tässä selaimessa. Ei käyttäjätiliä tai palvelinyhteyttä. Älä syötä arkaluonteisia tietoja.',footerText:'Selçuk Bulutin riippumaton prototyyppi. Ei yliopiston virallinen tai tukema palvelu.',empty:'Ei hakutuloksia.',demo:'DEMO · Ei todellinen haku',doctoral:'Väitöskirjatutkija',master:'Maisteriopiskelija',postdoc:'Tutkijatohtori'}};
+const cats={conference:['Conferences','Konferenssit'],funding:['Funding','Rahoitus'],career:['Academic careers','Akateeminen ura'],mobility:['Research mobility','Tutkijaliikkuvuus'],school:['Summer schools','Kesäkoulut'],network:['Research networks','Tutkimusverkostot']};
+const data=[['conference','Finland','Social sciences research conference','Yhteiskuntatieteiden konferenssi'],['funding','Finland','Doctoral research grant','Väitöskirjatutkimuksen apuraha'],['mobility','United Kingdom','Visiting researcher programme','Vierailevan tutkijan ohjelma'],['school','Sweden','Qualitative methods summer school','Laadullisten menetelmien kesäkoulu'],['career','Germany','Doctoral researcher position','Väitöskirjatutkijan tehtävä'],['network','Europe','Migration and education research network','Muuttoliikkeen ja koulutuksen tutkimusverkosto']];
+const $=id=>document.getElementById(id);
+function read(k,d){try{return JSON.parse(localStorage.getItem('ac-'+k))??d}catch{return d}}
+function store(k,v){try{localStorage.setItem('ac-'+k,JSON.stringify(v))}catch{}}
+let lang=read('lang','en');if(!T[lang])lang='en';
+let saved=read('saved',[]),applied=read('applied',[]),profile=read('profile',{}),view='discover';
+function tr(k){return T[lang][k]}
+function node(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+function render(){
+document.documentElement.lang=lang;
+for(const k of Object.keys(T.en)){if($(k))$(k).textContent=tr(k)}
+$('lang').textContent=lang==='en'?'FI':'EN';
+$('q').placeholder=tr('search');$('q').setAttribute('aria-label',tr('search'));
+for(const [id,items] of [['category',Object.entries(cats).map(([k,v])=>[k,v[lang==='en'?0:1]])],['country',[...new Set(data.map(d=>d[1]))].map(x=>[x,x])]]){
+const el=$(id),old=el.value;el.replaceChildren(new Option(tr(id==='category'?'all':'countries'),''),...items.map(([v,l])=>new Option(l,v)));el.value=old;
+}
+for(const opt of $('stage').options) opt.textContent=tr(opt.value);
+$('listing').hidden=view==='profile';$('profilePanel').hidden=view!=='profile';
+for(const k of ['discover','saved','profile'])$(k).classList.toggle('active',view===k);
+let count=0;const cards=$('cards');cards.replaceChildren();
+data.forEach((d,i)=>{
+if(view==='saved'&&!saved.includes(i))return;
+if($('category').value&&$('category').value!==d[0]||$('country').value&&$('country').value!==d[1]||!d.join(' ').toLowerCase().includes($('q').value.toLowerCase()))return;
+count++;const card=node('article','','card');
+card.append(node('div',tr('demo'),'tag'),node('h3',d[lang==='en'?2:3]),node('div',cats[d[0]][lang==='en'?0:1]+' · '+d[1],'muted'));
+const actions=node('div','','actions'),saveButton=node('button',tr(saved.includes(i)?'remove':'save'));
+saveButton.type='button';saveButton.onclick=()=>{saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];store('saved',saved);render()};actions.append(saveButton);
+if(saved.includes(i)){const appliedButton=node('button',tr(applied.includes(i)?'applied':'notApplied'));appliedButton.type='button';appliedButton.onclick=()=>{applied=applied.includes(i)?applied.filter(x=>x!==i):[...applied,i];store('applied',applied);render()};actions.append(appliedButton)}
+card.append(actions);cards.append(card);
+});
+$('results').textContent=tr('results')+' · '+count;if(!count)cards.append(node('p',tr('empty')));
+}
+for(const k of ['discover','saved','profile'])$(k).onclick=()=>{view=k;render()};
+$('lang').onclick=()=>{lang=lang==='en'?'fi':'en';store('lang',lang);render()};
+for(const k of ['q','category','country'])$(k).oninput=render;
+for(const k of ['name','field','stage'])if(profile[k])$(k).value=profile[k];
+$('form').onsubmit=e=>{e.preventDefault();profile=Object.fromEntries(['name','field','stage'].map(k=>[k,$(k).value]));store('profile',profile);view='discover';render()};
+$('clear').onclick=()=>{for(const k of ['profile','saved','applied','lang'])try{localStorage.removeItem('ac-'+k)}catch{};saved=[];applied=[];profile={};$('form').reset();lang='en';render()};
+render();
+</script>
+</body></html>
