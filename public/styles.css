@@ -56,3 +56,5 @@ footer a:link,footer a:visited,footer a:hover,footer a:active,footer a:focus-vis
 .filter>label>input,.filter>label>select,.field-filter summary{font-weight:500}.filter>label>input::placeholder{font-weight:400}.contact-form input,.contact-form select,.contact-form textarea{font-weight:400;min-width:0;width:100%}.contact-form select{appearance:none;padding-right:32px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}.contact-page #challenge{max-width:100%}
 
 .admin-candidate{padding:14px 0;border-top:1px solid var(--line,#e1e4e6);overflow-wrap:anywhere}.admin-candidate p{margin:5px 0}.admin-candidate a{font-size:.875rem}.admin-candidate strong{display:block}.account-page #admin-metrics{flex-wrap:wrap;gap:12px}
+
+.account-row{align-items:start}.account-page .card .actions{margin-top:0}.account-page #dashboard>.card{margin-top:16px}.account-page #dashboard>.card>a+a{margin-left:14px}.account-page .card .contact-form{margin-bottom:10px}
