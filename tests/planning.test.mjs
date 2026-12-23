@@ -1,3 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {calendar,extractTopics} from '../src/planning.mjs';
 test('calendar excludes expired and invalid dates, escapes injected lines',()=>{const out=calendar([{id:'a',title:'Title\nEND:VEVENT',deadline:'2027-01-03'},{id:'b',title:'Past',deadline:'2026-01-01'},{id:'c',title:'Invalid',deadline:'2027-02-31'}],new Date('2026-12-23T12:00:00Z'));assert.match(out,/DTSTART;VALUE=DATE:20270103/);assert.match(out,/SUMMARY:Title\\nEND:VEVENT/);assert(!out.includes('Past'));assert(!out.includes('Invalid'));});
 test('local topic extraction uses a fixed vocabulary and does not return PII',()=>{assert.deepEqual(extractTopics('My email is a@example.com. Sociology, education and biology.'),['sociology','education','biology']);assert.deepEqual(extractTopics('biologist'),[]);});
+
+test('Finnish topics and closed application windows',()=>{assert.deepEqual(extractTopics('sosiologia, kasvatustiede, tekoäly'),['sociology','education','artificial intelligence']);assert(!calendar([{id:'closed',title:'Closed',deadline:'2027-01-03',ends_on:'2026-12-01'}],new Date('2026-12-23')).includes('SUMMARY:Closed'));});
