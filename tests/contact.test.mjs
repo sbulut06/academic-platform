@@ -14,6 +14,7 @@ globalThis.fetch=async()=>new Response(JSON.stringify({success:false}));assert.e
 globalThis.fetch=async()=>new Response(JSON.stringify({success:true,hostname:'other.invalid',action:'contact'}));assert.equal((await worker.fetch(req(data),env)).status,403);assert.equal(sent,0);
 globalThis.fetch=async()=>new Response(JSON.stringify({success:true,hostname:'academic-compass.org',action:'contact'}));assert.equal((await worker.fetch(req(data),env)).status,200);assert.equal(sent,1);
 assert.equal((await worker.fetch(req({...data,message:'x'.repeat(13000)}),env)).status,400);
-for(const path of ['/account','/account.html','/account.js'])assert.equal((await worker.fetch(new Request('https://academic-compass.org'+path),fallback)).status,404);
+for(const path of ['/account','/account.html','/account.js','/account/'])assert.equal((await worker.fetch(new Request('https://academic-compass.org'+path),fallback)).status,404);
 assert.equal((await worker.fetch(new Request('https://academic-compass.org/account.html'),{...fallback,ACCOUNT_TEST_READY:'true'})).status,200);
+assert.equal((await worker.fetch(new Request('https://academic-platform.sbulut1923.workers.dev/account.html'),{...fallback,ACCOUNT_TEST_READY:'true'})).status,404);
 console.log('Contact, redirect and closed-account gate tests passed');
