@@ -19,5 +19,14 @@
       "pattern": "www.academic-compass.org",
       "custom_domain": true
     }
+  ],
+  "keep_vars": true,
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": [
+        "contact@academic-compass.org"
+      ]
+    }
   ]
 }
