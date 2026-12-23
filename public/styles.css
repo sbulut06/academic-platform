@@ -26,3 +26,6 @@ footer a:link,footer a:visited,footer a:hover,footer a:active,footer a:focus-vis
 @media(max-width:640px){.field-control{max-width:none;min-width:135px;flex:1}.filter select{width:100%;max-width:none}.field-menu{right:0;left:auto}.filter label:first-child{min-width:100%}#fields label:first-child{min-width:0}}
 @media(max-width:380px){.field-menu{right:auto;left:0}}
 .contact-page #mail{border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+/* Avoid horizontal overflow at tablet and narrow phone widths. */
+@media(max-width:940px){header{flex-wrap:wrap;gap:12px}nav{order:3;flex:0 0 100%;width:100%;flex-wrap:wrap;overflow:visible}.languages{margin-left:auto}}
+@media(max-width:400px){header,main,footer{padding:12px}.brand{font-size:17px;gap:3px}.logo{width:30px;height:30px;flex-basis:30px;margin-right:3px}.languages{gap:3px}.languages button{padding:6px 8px}.filter{padding:12px;gap:10px}.field-control{min-width:120px}.filter label{min-width:120px}.filter label:first-child{min-width:100%}.filter input,.filter select{width:100%;min-width:0}.field-menu{right:0;left:auto;width:min(270px,calc(100vw - 48px))}.hero{padding:22px}.hero h1{overflow-wrap:anywhere}}
