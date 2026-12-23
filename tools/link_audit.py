@@ -3,7 +3,7 @@ import json, re, datetime, urllib.request, urllib.error, urllib.parse
 from pathlib import Path
 KEY=json.loads(re.search(r'^const KEY=(.+);$',Path('public/app.js').read_text(),re.M).group(1))
 API='https://nqvjqnrgmqtfgjsxrllk.supabase.co/rest/v1/ac_opportunities'
-HOSTS={'eera-ecer.de','www.helsinki.fi','www.graduateacademy.uni-heidelberg.de','www.ef.uni-lj.si','www.oxford-aiethics.ox.ac.uk','aihr.uva.nl','www.aalto.fi','www.eui.eu','kaute.fi','www.nordforsk.org'}
+HOSTS={'eera-ecer.de','www.helsinki.fi','www.graduateacademy.uni-heidelberg.de','www.ef.uni-lj.si','www.oxford-aiethics.ox.ac.uk','aihr.uva.nl','www.aalto.fi','www.eui.eu','kaute.fi','www.nordforsk.org','brancoweissfellowship.org','cqiqc.physics.utoronto.ca','iiasa.ac.at','isrf.org','jobs.helsinki.fi','www.aka.fi','www.energy.gov','www.heritageresearch-hub.eu','www.neh.gov','www.otago.ac.nz','www.paul-mellon-centre.ac.uk','www.qut.edu.au','adelaide.edu.au'}
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl): return None
 def check(url):
@@ -24,7 +24,7 @@ def main():
     today=datetime.datetime.now(datetime.timezone.utc).date()
     lines=['# Academic Compass link audit','This is a reachability check only. Dates, cancellation, quality and licence require separate manual review.','| ID | Link status | Days since source review |','|---|---|---:|']
     for row in rows:
-        age=(today-datetime.date.fromisoformat(row['source_checked_at'][:10])).days
+        age=(today-datetime.date.fromisoformat(row['source_checked_at'][:10])).days if row.get('source_checked_at') else 'Never checked'
         lines.append(f"| {row['id']} | {check(row['source_url'])} | {age} |")
     output='\n'.join(lines)+'\n'
     print(output)
@@ -32,3 +32,4 @@ def main():
     if os.getenv('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:f.write(output)
 if __name__=='__main__': main()
+
