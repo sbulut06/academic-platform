@@ -1,0 +1,7 @@
+# Privacy and public account release gate
+23 December 2026. Comparison: Regulation (EU) 2016/679 Articles 5, 6, 12–14, 17, 20, 21, 28, 32, 44–49; Finland Data Protection Ombudsman; EURAXESS privacy statement; Academic Positions privacy policy. Do not copy their policy or assume their legal basis applies.
+- Before enabling public registration, record data purposes and legal basis, provider processing agreements and transfer assessment; confirm actual database region, log and backup periods. Record retention schedule (proposed: closed-test review at end of test; closed enquiries review after 12 months; retain only for documented legal needs). Owner must confirm operational process and verify mailbox deletion.
+- Verify Google production support address, scopes, consent screen, email sender and rate limits. No personal Gmail shown to external OAuth users.
+- Verify data access/export, deletion including auth identities, profile and saved rows, session revocation and backups; never delete the live owner as a test.
+- Keep CV upload off. Recommendations are keyword-based only. No high-impact decisions.
+- No analytics collection on account/contact pages until purpose, privacy notice, provider policy and technical safeguards are verified.

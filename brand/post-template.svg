@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+<rect width="1080" height="1080" fill="#173f35"/>
+<circle cx="990" cy="150" r="240" fill="none" stroke="#286252" stroke-width="2"/>
+<g transform="translate(80 70)" stroke="#a6d4bb" stroke-width="5" stroke-linecap="round"><path d="M26 2v48M2 26h48M9 9l34 34M43 9L9 43"/></g>
+<g font-family="DejaVu Sans, sans-serif"><text x="149" y="105" font-size="31" font-weight="bold" fill="#fff">Academic Compass</text><text x="80" y="280" font-size="28" fill="#a6d4bb" letter-spacing="3">FUNDING OPPORTUNITY</text><text x="80" y="398" font-size="65" font-weight="bold" fill="#fff">Opportunity title</text><text x="80" y="480" font-size="43" fill="#d9e7df">Institution / country</text><text x="80" y="700" font-size="35" fill="#d9e7df">Deadline: DD Month YYYY</text><path d="M80 844h920" stroke="#6b9381"/><text x="80" y="930" font-size="34" fill="#fff">academic-compass.org</text><text x="80" y="978" font-size="23" fill="#a6d4bb">Verify eligibility at the official source.</text></g>
+</svg>
