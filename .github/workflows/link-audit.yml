@@ -1,0 +1,14 @@
+name: Official source link audit
+on:
+  schedule:
+    - cron: '25 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/link_audit.py
