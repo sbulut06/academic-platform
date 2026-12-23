@@ -1,1 +1,17 @@
-{"name":"academic-compass-tests","private":true,"version":"1.0.0","scripts":{"test":"node --test tests/contact.test.mjs tests/field-filter.test.mjs","test:browser":"node --test tests/browser.test.mjs"},"devDependencies":{"playwright":"1.62.1"}}
+{
+  "name": "academic-compass-tests",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/contact.test.mjs tests/field-filter.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs",
+    "build:account": "esbuild src/account.js --bundle --platform=browser --format=esm --minify --outfile=public/account.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.62.1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0"
+  }
+}
