@@ -21,6 +21,7 @@
     }
   ],
   "keep_vars": true,
+  "triggers": {"crons": ["15 5,6 * * 1"]},
   "send_email": [
     {
       "name": "EMAIL",

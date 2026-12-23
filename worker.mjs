@@ -1,9 +1,10 @@
+import { sendWeeklyReport } from './src/weekly-report.mjs';
 const DOMAIN='academic-compass.org';
 const kinds=new Set(['general','opportunity','report','privacy','support','partnership']);
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const enabled=e=>Boolean(e.EMAIL&&e.CONTACT_EMAIL&&e.TURNSTILE_SECRET&&e.TURNSTILE_SITEKEY&&e.CONTACT_READY==='true');
 async function boundedBody(req){const reader=req.body?.getReader();if(!reader)throw Error();let size=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>12000){await reader.cancel();throw Error()}chunks.push(value)}const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length}return JSON.parse(new TextDecoder().decode(bytes))}
-export default {async fetch(req,env){const u=new URL(req.url);
+export default {async scheduled(event,env){await sendWeeklyReport(event,env)},async fetch(req,env){const u=new URL(req.url);
 if(u.hostname==='www.'+DOMAIN){u.hostname=DOMAIN;u.protocol='https:';return Response.redirect(u.toString(),308)}
 const accountPath=/^\/account(?:\.html|\.js|\/)?$/i.test(u.pathname);
 if(accountPath&&(env.ACCOUNT_TEST_READY!=='true'||u.hostname!==DOMAIN))return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});

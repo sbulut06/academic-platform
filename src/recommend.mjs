@@ -3,7 +3,7 @@ const stop=new Set(['and','the','for','with','of','in','ja','tai','sekä']);
 export function recommendations(items,profile,now=new Date()){
  const country=fold(profile.preferred_country).trim(),terms=fold(profile.field).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>=3&&!stop.has(w)).slice(0,12);
  const stage=profile.career_stage??'',today=now.toISOString().slice(0,10);
- return items.filter(o=>!o.deadline||o.deadline>=today).map(o=>{
+ return items.filter(o=>(!o.deadline||o.deadline>=today)&&(!o.ends_on||o.ends_on>=today)).map(o=>{
  const hay=fold([o.title,o.title_fi,o.summary,o.summary_fi,...(o.tags||[])].join(' '));
  const exact=country&&fold(o.country).split(/\s*\/\s*/).includes(country);
  const topic=terms.some(w=>hay.includes(w));
