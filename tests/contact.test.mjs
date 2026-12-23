@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict'; import worker from '../worker.mjs';
+const fallback={ASSETS:{fetch:async()=>new Response('existing site')}};
+assert.equal((await worker.fetch(new Request('https://www.academic-compass.org/path?q=1'),fallback)).headers.get('location'),'https://academic-compass.org/path?q=1');
+assert.equal((await worker.fetch(new Request('https://academic-platform.sbulut1923.workers.dev/'),fallback)).status,200);
+assert.deepEqual(await (await worker.fetch(new Request('https://academic-compass.org/api/contact-config'),fallback)).json(),{enabled:false,emailReady:false,sitekey:null});
+assert.equal((await worker.fetch(new Request('https://academic-compass.org/api/contact',{method:'POST'}),fallback)).status,503);
+let sent=0; const env={...fallback,EMAIL:{send:async()=>{sent++}},CONTACT_EMAIL:'verified@example.invalid',TURNSTILE_SECRET:'mock',TURNSTILE_SITEKEY:'mock',CONTACT_READY:'true'};
+const req=(data,origin='https://academic-compass.org')=>new Request('https://academic-compass.org/api/contact',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)});
+let data={kind:'general',email:'test@example.invalid',message:'Example test message',url:'',website:'',token:'mock'};
+assert.equal((await worker.fetch(req(data,'https://other.invalid'),env)).status,403);
+assert.equal((await worker.fetch(req({...data,website:'spam'}),env)).status,400);
+assert.equal((await worker.fetch(req({...data,url:'http://example.invalid'}),env)).status,400);
+globalThis.fetch=async()=>new Response(JSON.stringify({success:false}));assert.equal((await worker.fetch(req(data),env)).status,403);assert.equal(sent,0);
+globalThis.fetch=async()=>new Response(JSON.stringify({success:true,hostname:'other.invalid',action:'contact'}));assert.equal((await worker.fetch(req(data),env)).status,403);assert.equal(sent,0);
+globalThis.fetch=async()=>new Response(JSON.stringify({success:true,hostname:'academic-compass.org',action:'contact'}));assert.equal((await worker.fetch(req(data),env)).status,200);assert.equal(sent,1);
+assert.equal((await worker.fetch(req({...data,message:'x'.repeat(13000)}),env)).status,400);
+console.log('10 contact and redirect tests passed');

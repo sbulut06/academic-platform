@@ -5,6 +5,19 @@
   "preview_urls": false,
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "not_found_handling": "404-page"
-  }
+  },
+  "main": "worker.mjs",
+  "routes": [
+    {
+      "pattern": "academic-compass.org",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.academic-compass.org",
+      "custom_domain": true
+    }
+  ]
 }
