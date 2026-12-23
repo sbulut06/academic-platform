@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "test": "node --test tests/contact.test.mjs tests/field-filter.test.mjs tests/recommend.test.mjs",
+    "test": "node --test tests/contact.test.mjs tests/field-filter.test.mjs tests/recommend.test.mjs tests/planning.test.mjs",
     "test:browser": "node --test tests/browser.test.mjs",
     "build:account": "esbuild src/account.js --bundle --platform=browser --format=esm --minify --outfile=public/account.js"
   },
