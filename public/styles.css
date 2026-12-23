@@ -58,3 +58,5 @@ footer a:link,footer a:visited,footer a:hover,footer a:active,footer a:focus-vis
 .admin-candidate{padding:14px 0;border-top:1px solid var(--line,#e1e4e6);overflow-wrap:anywhere}.admin-candidate p{margin:5px 0}.admin-candidate a{font-size:.875rem}.admin-candidate strong{display:block}.account-page #admin-metrics{flex-wrap:wrap;gap:12px}
 
 .account-row{align-items:start}.account-page .card .actions{margin-top:0}.account-page #dashboard>.card{margin-top:16px}.account-page #dashboard>.card>a+a{margin-left:14px}.account-page .card .contact-form{margin-bottom:10px}
+
+.account-nav{color:var(--green);font-weight:650;white-space:nowrap}
