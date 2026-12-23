@@ -1,0 +1,4 @@
+insert into ac_ingest.sources(source,api_url,documentation,reuse_note,enabled) values
+('eu_funding_tenders','https://api.tech.ec.europa.eu/search-api/prod/rest/search','https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis','Public external-system API; EU-owned material generally CC BY 4.0, attribution and third-party exclusions apply; adapter and review not yet implemented.',false),
+('research_fi','https://research.fi/en/service-info','https://research.fi/en/service-info','API requires Ministry of Education and Culture approval; no automated access until permission granted.',false);
+select cron.schedule('academic-compass-grants-daily','17 5 * * *','select ac_ingest.collect_grants()');
