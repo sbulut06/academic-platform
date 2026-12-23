@@ -1,25 +1,10 @@
-# Academic Compass (prototype)
+# Academic Compass — pilot
+Independent academic opportunity discovery platform. No advertising or user fees.
 
-Independent, free and ad-free academic opportunities platform founded by Selçuk Bulut. **Development prototype — not live yet.**
+## Deployment
+Cloudflare Workers static assets from `public/` on branch `test`. `wrangler.jsonc` declares public workers.dev URL. The client reads published listings through the Supabase Data API with a **publishable** (not secret) key. Never commit service role keys.
 
-## Run locally
+## Current scope
+Bilingual catalogue, official source links, checked dates, deadline sorting, filters, device-local bookmarks and application tracking. Source-checked records are not endorsements or individual eligibility determinations. Profiles and authenticated bookmarks have database policies but no account UI yet. No scraping, automatic collection, platform notifications, account synchronization or legal audit yet. Do not collect sensitive data until privacy and security checks are complete.
 
-Open `index.html` in a browser. No installation, packages or API keys required.
-
-## Current features
-- English and Finnish interface
-- Demo opportunity cards in six categories
-- Search by keyword, category and country
-- Bookmark and mark as applied
-- Local profile and browser-only storage
-- Responsive layout
-
-## Important limitations
-- **All opportunities are fictional demos**, not real calls.
-- No backend, account login, external API, automated updates or publication.
-- Browser storage is device-specific. Avoid entering sensitive personal data.
-- The current project has not undergone production security, legal or accessibility audits.
-- Temporary brand name; availability/trademark clearance pending.
-
-## Next steps
-Validate the existing UI, source licensing, real verified opportunities, database architecture and deployment, in that order. Never commit credentials or tokens.
+Schema is documented in `database/core.sql`; it was applied to the Supabase project on 2026-12-23. Do not run twice. Data is managed separately in Supabase; expired deadlines automatically excluded by RLS. Review source terms before implementing periodic fetching or redistribution. Public repo contains no privileged credentials.
