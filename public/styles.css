@@ -62,3 +62,7 @@ footer a:link,footer a:visited,footer a:hover,footer a:active,footer a:focus-vis
 .account-nav{color:var(--green);font-weight:650;white-space:nowrap}
 
 #cv-text{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;max-width:100%;width:100%;resize:vertical;min-height:100px}
+
+/* Equal language controls at every viewport. */
+.languages button{width:42px;height:36px;padding:0;display:grid;place-items:center;flex:0 0 42px;line-height:1}
+@media(max-width:400px){.languages button{width:36px;flex-basis:36px;height:34px}}
