@@ -119,3 +119,7 @@ footer .footer-bottom{display:flex;justify-content:space-between;align-items:cen
 .filter>label>span,.filter>.field-control>.filter-label,form label>span{display:block;text-align:left;justify-self:start;align-self:start;margin:0;padding:0;line-height:1.55}.filter>label,.filter>.field-control{grid-template-rows:19px 44px;gap:6px;align-items:start}.filter>.field-control>.filter-label{width:100%}form label{min-width:0}form label>input,form label>select,form label>textarea{box-sizing:border-box;width:100%;margin-left:0;margin-right:0}
 
 .initial-view-pending #catalog{visibility:hidden}.filter>label>span,.filter>.field-control>.filter-label{padding-inline:0;margin-inline:0;justify-self:stretch}.filter>.field-control{padding:0}.filter>label>input,.filter>label>select,.filter>.field-control>.field-filter{align-self:start;margin-inline:0}
+
+/* Select the URL's navigation tab before the catalog module loads. */
+html.initial-view-pending[data-initial-view] #discover{background:transparent;color:var(--muted)}
+html.initial-view-pending[data-initial-view='journey'] #journey,html.initial-view-pending[data-initial-view='about'] #about{background:#e0ede6;color:var(--green)}
