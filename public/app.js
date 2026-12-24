@@ -12,6 +12,7 @@ function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 let lang=read('ac2-language','en');if(!words[lang])lang='en';let saved=read('ac2-saved',{});if(!saved||typeof saved!=='object'||Array.isArray(saved))saved={};let data=[],category='all',view='discover',state='loading';
 let visibleLimit=12;
+const requestedView=new URLSearchParams(location.search).get('view');if(['journey','about'].includes(requestedView))view=requestedView;
 const categories=['all','conference','funding','career','mobility','school','network'];
 function t(k){return words[lang][k]||k}
 function el(tag,txt='',cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}

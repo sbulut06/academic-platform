@@ -1,0 +1,1 @@
+function translate(){const fi=document.documentElement.lang==='fi';for(const a of document.querySelectorAll('[data-nav-en]'))a.textContent=fi?a.dataset.navFi:a.dataset.navEn}translate();new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
