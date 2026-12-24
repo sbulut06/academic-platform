@@ -123,3 +123,17 @@ footer .footer-bottom{display:flex;justify-content:space-between;align-items:cen
 /* Select the URL's navigation tab before the catalog module loads. */
 html.initial-view-pending[data-initial-view] #discover{background:transparent;color:var(--muted)}
 html.initial-view-pending[data-initial-view='journey'] #journey,html.initial-view-pending[data-initial-view='about'] #about{background:#e0ede6;color:var(--green)}
+
+
+/* Account deletion uses a native accessible modal and the existing palette. */
+.delete-dialog{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;border:1px solid var(--line);border-radius:18px;padding:0;background:var(--white);color:var(--ink);box-shadow:0 20px 70px #172e2930}
+.delete-dialog::backdrop{background:#172e296b;backdrop-filter:blur(2px)}
+.delete-dialog-inner{padding:26px;display:grid;gap:12px}
+.delete-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#f8eeee;color:#934747}.delete-icon svg{width:24px;height:24px}
+.delete-dialog h2,.delete-dialog p{margin:0}.delete-dialog h2{font-size:21px;letter-spacing:-.3px}.delete-dialog p{font-size:14px;color:var(--muted)}
+#delete-note:empty{display:none}#delete-confirm-label{display:grid;gap:7px;font-size:13px;font-weight:600}#delete-confirm-label[hidden]{display:none}
+#delete-confirm{width:100%;margin-bottom:14px;letter-spacing:.08em}
+.delete-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:8px}
+.delete-dialog-actions button{min-height:44px}.delete-dialog-actions #delete-reauth{background:var(--green);color:white;border-color:var(--green)}.delete-dialog-actions .delete-final{background:#934747;color:white;border-color:#934747}
+.delete-dialog-actions button:disabled{opacity:.5;cursor:not-allowed}.delete-dialog-actions button[hidden]{display:none}
+@media(max-width:420px){.delete-dialog-inner{padding:20px}.delete-dialog-actions button{flex:1}}
