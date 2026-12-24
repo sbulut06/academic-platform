@@ -13,7 +13,7 @@ function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 let lang=read('ac2-language','en');if(!words[lang])lang='en';let saved=read('ac2-saved',{});if(!saved||typeof saved!=='object'||Array.isArray(saved))saved={};let data=[],category='all',view='discover',state='loading';
 let visibleLimit=12,account=null,syncFailed=false,busy=false;
-async function sync(){try{account=await connect();if(account){saved=await records();paint(account)}else saved=read('ac2-saved',{});syncFailed=false}catch{syncFailed=true;saved={}}render()}
+async function sync(){try{account=await connect();paint(account);if(account){saved=await records()}else saved=read('ac2-saved',{});syncFailed=false}catch{document.documentElement.classList.remove('account-checking');syncFailed=true;saved={}}render()}
 async function setSaved(id,value){if(busy||syncFailed)return;busy=true;try{const remote=await change(id,value);if(value===null)delete saved[id];else saved[id]=value;if(!remote)write('ac2-saved',saved);render()}catch{alert(lang==='fi'?'Tallennus epäonnistui':'Could not save. Please retry.')}finally{busy=false}}
 
 const requestedView=new URLSearchParams(location.search).get('view');if(['journey','about'].includes(requestedView))view=requestedView;

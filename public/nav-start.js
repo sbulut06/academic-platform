@@ -1,0 +1,1 @@
+try{if(localStorage.getItem('ac-closed-session-v1')){document.documentElement.classList.add('account-checking');setTimeout(()=>document.documentElement.classList.remove('account-checking'),10000)}}catch{}
