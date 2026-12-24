@@ -66,3 +66,8 @@ footer a:link,footer a:visited,footer a:hover,footer a:active,footer a:focus-vis
 /* Equal language controls at every viewport. */
 .languages button{width:42px;height:36px;padding:0;display:grid;place-items:center;flex:0 0 42px;line-height:1}
 @media(max-width:400px){.languages button{width:36px;flex-basis:36px;height:34px}}
+
+/* Identical single-piece chevrons for all catalogue dropdowns. */
+.filter>label>select,.field-filter summary{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%2361706a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:12px 8px;background-position:right 12px center;background-repeat:no-repeat;padding-right:32px}
+.field-filter summary::after{content:none}
+@media(forced-colors:active){.filter>label>select{appearance:auto;background-image:none}.field-filter summary{background-image:none}.field-filter summary::after{content:'⌄';color:ButtonText}}
