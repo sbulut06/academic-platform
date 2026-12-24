@@ -83,3 +83,5 @@ footer a:link,footer a:visited,footer a:hover,footer a:active,footer a:focus-vis
 .catalog-placeholder span:nth-child(4){height:80px;width:100%}
 .catalog-placeholder span:nth-child(5){height:36px;width:100%;margin-top:auto}
 @media(max-width:640px){#cards{min-height:380px}}
+
+.opportunity-detail{max-width:900px;margin:20px auto;padding:clamp(20px,4vw,40px)}.opportunity-detail h1{font-size:clamp(26px,4vw,42px);line-height:1.2;margin:0}.detail-link{color:var(--green);font-weight:650}.languages a{display:grid;place-items:center;width:42px;height:36px;color:var(--green);text-decoration:none}
