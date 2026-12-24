@@ -18,3 +18,10 @@ for(const path of ['/account','/account.html','/account.js','/account/'])assert.
 assert.equal((await worker.fetch(new Request('https://academic-compass.org/account.html'),{...fallback,ACCOUNT_TEST_READY:'true'})).status,200);
 assert.equal((await worker.fetch(new Request('https://academic-platform.sbulut1923.workers.dev/account.html'),{...fallback,ACCOUNT_TEST_READY:'true'})).status,404);
 console.log('Contact, redirect and closed-account gate tests passed');
+
+// Both privacy languages must identify the actual correspondence processor.
+const privacy=(await import('node:fs/promises')).readFile(new URL('../public/privacy.html',import.meta.url),'utf8');
+const notice=await privacy;
+assert.match(notice,/private Academic Compass inbox hosted by Resend/);
+assert.match(notice,/Resendin ylläpitämään Academic Compassin yksityiseen postilaatikkoon/);
+assert.doesNotMatch(notice,/owner's Gmail inbox|ylläpitäjän Gmail-postilaatikko/);
