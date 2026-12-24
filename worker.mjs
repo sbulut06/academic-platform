@@ -1,7 +1,7 @@
 import { opportunityRoute } from './src/opportunity-route.mjs';
 import { sendWeeklyReport } from './src/weekly-report.mjs';
 const DOMAIN='academic-compass.org';
-const kinds=new Set(['general','opportunity','report','privacy','support','partnership']);
+const kinds=new Set(['general','opportunity','report','privacy','support','partnership','feedback']);
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const enabled=e=>Boolean(e.EMAIL&&e.CONTACT_EMAIL&&e.TURNSTILE_SECRET&&e.TURNSTILE_SITEKEY&&e.CONTACT_READY==='true');
 async function boundedBody(req){const reader=req.body?.getReader();if(!reader)throw Error();let size=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>12000){await reader.cancel();throw Error()}chunks.push(value)}const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length}return JSON.parse(new TextDecoder().decode(bytes))}

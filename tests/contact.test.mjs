@@ -12,7 +12,7 @@ assert.equal((await worker.fetch(req({...data,website:'spam'}),env)).status,400)
 assert.equal((await worker.fetch(req({...data,url:'http://example.invalid'}),env)).status,400);
 globalThis.fetch=async()=>new Response(JSON.stringify({success:false}));assert.equal((await worker.fetch(req(data),env)).status,403);assert.equal(sent,0);
 globalThis.fetch=async()=>new Response(JSON.stringify({success:true,hostname:'other.invalid',action:'contact'}));assert.equal((await worker.fetch(req(data),env)).status,403);assert.equal(sent,0);
-globalThis.fetch=async()=>new Response(JSON.stringify({success:true,hostname:'academic-compass.org',action:'contact'}));assert.equal((await worker.fetch(req(data),env)).status,200);assert.equal(sent,1);
+globalThis.fetch=async()=>new Response(JSON.stringify({success:true,hostname:'academic-compass.org',action:'contact'}));assert.equal((await worker.fetch(req(data),env)).status,200);assert.equal(sent,1);assert.equal((await worker.fetch(req({...data,kind:'feedback'}),env)).status,200);assert.equal(sent,2);
 assert.equal((await worker.fetch(req({...data,message:'x'.repeat(13000)}),env)).status,400);
 for(const path of ['/account','/account.html','/account.js','/account/'])assert.equal((await worker.fetch(new Request('https://academic-compass.org'+path),fallback)).status,404);
 assert.equal((await worker.fetch(new Request('https://academic-compass.org/account.html'),{...fallback,ACCOUNT_TEST_READY:'true'})).status,200);
