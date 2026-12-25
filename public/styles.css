@@ -225,15 +225,3 @@ footer .footer-social svg{width:21px;height:21px;display:block}
 
 /* Match form focus across native and custom controls, including touch. */
 textarea:focus,.field-filter summary:focus,.field-filter[open] summary{outline:2px solid var(--green);outline-offset:2px;border-radius:8px}
-
-header nav>.mobile-nav-toggle{display:none}
-@media(max-width:640px){
- header nav.compact-nav{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 44px;gap:6px;padding:0 0 8px;align-items:center}
- header nav.compact-nav>*:nth-child(-n+2){grid-column:auto}
- header nav.compact-nav>.mobile-nav-toggle{display:flex;grid-column:3;grid-row:1;align-items:center;justify-content:center;min-height:44px;background:var(--white);border:1px solid var(--line);color:var(--green);font-size:20px;line-height:1}
- header nav.compact-nav:not(.nav-expanded)>:nth-child(n+3):nth-child(-n+5){display:none}
- header nav.compact-nav.nav-expanded>:nth-child(n+3):nth-child(-n+5){grid-column:1/-1;justify-content:flex-start;padding-inline:12px;background:var(--white);border:1px solid var(--line)}
- header nav.compact-nav.nav-expanded>:nth-child(n+3):nth-child(-n+5).active{background:#e0ede6}
- header nav.compact-nav>.mobile-nav-toggle[aria-expanded=true]{background:#e0ede6}
- header nav.compact-nav>*:nth-child(2){font-size:12px}
-}
