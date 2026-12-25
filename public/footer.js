@@ -19,3 +19,5 @@ document.querySelectorAll('footer').forEach(footer=>{
 });
 
 document.querySelectorAll('footer .footer-legal').forEach(nav=>{if(nav.querySelector('a[href="/sources"]'))return;const sep=document.createElement('span');sep.setAttribute('aria-hidden','true');sep.textContent='·';const a=document.createElement('a');a.href='/sources';a.innerHTML='<span class="footer-en">Content &amp; Source Policy</span><span class="footer-fi">Sisältö- ja lähdekäytäntö</span>';nav.append(sep,a);});
+
+document.querySelectorAll('footer .footer-legal').forEach(nav=>{if(nav.querySelector('a[href="/contact.html"]'))return;const sep=document.createElement('span');sep.setAttribute('aria-hidden','true');sep.textContent='·';const a=document.createElement('a');a.href='/contact.html';a.innerHTML='<span class="footer-en">Contact</span><span class="footer-fi">Yhteystiedot</span>';nav.append(sep,a);});
