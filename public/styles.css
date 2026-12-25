@@ -158,3 +158,40 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{background:#
 footer .footer-social svg{width:21px;height:21px;display:block}
 @media(max-width:600px){footer .footer-top{flex-direction:column;align-items:center;gap:12px}footer .footer-social{justify-content:center}}
 @media(prefers-reduced-motion:reduce){footer .footer-social a{transition:none}}
+
+/* Mobile composition: preserve desktop layout and existing colour system. */
+.logo,.hero-icon{font-variant-emoji:text}
+@media(max-width:640px){
+ header,main,footer{padding-inline:16px}
+ header{gap:10px;padding-block:14px}
+ header .brand,footer .brand{font-size:clamp(15px,4.2vw,18px);gap:4px;letter-spacing:-.6px}
+ header .logo,footer .logo{width:30px;height:30px;flex-basis:30px;margin-right:2px;font-size:21px}
+ header .languages{gap:4px}
+ header .languages button,header .languages a{width:34px;height:36px;flex-basis:34px;font-size:12px}
+ header nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ header nav>*{grid-column:span 2;min-width:0!important;max-width:none!important;width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.25;padding:6px 4px}
+ header nav>*:nth-child(4),header nav>*:nth-child(5){grid-column:span 3}
+ .hero{padding:24px 20px;border-radius:16px}
+ .hero h1{font-size:clamp(27px,7.6vw,36px);line-height:1.12;margin-bottom:12px;letter-spacing:-1px}
+ .hero .intro{font-size:15px;line-height:1.55}
+ .section-title{margin:24px 0 12px;gap:6px}
+ h2{font-size:23px}
+ .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .categories button{min-height:44px;padding:7px 6px;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+ .categories button:first-child{grid-column:1/-1}
+ #cards .card{padding:16px;gap:9px}
+ #cards .actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+ #cards .actions .detail-link,#cards .actions .source,#cards .actions .bookmark-action{min-height:44px}
+ footer{margin-top:24px;padding-block:22px;text-align:center}
+ footer .footer-top{gap:12px;align-items:center;flex-direction:column}
+ footer .footer-social{justify-content:center;gap:8px}
+ footer .footer-social svg{width:19px;height:19px}
+ footer>p{margin:12px auto;max-width:290px;line-height:1.55;text-wrap:balance}
+ footer .footer-bottom{align-items:center;justify-content:center;gap:10px;margin-top:12px;padding-top:12px}
+ footer .footer-legal{display:flex;justify-content:center;gap:2px 14px;max-width:100%;font-size:12px}
+ footer .footer-legal>span{display:none}
+ footer .footer-legal a{padding:8px 0;min-height:32px}
+ footer .footer-legal a:last-child{flex-basis:100%}
+ footer .footer-copy{font-size:11px;line-height:1.5;text-wrap:balance}
+}
+@media(max-width:350px){header,main,footer{padding-inline:12px}header .brand{font-size:15px}header .logo{width:27px;height:27px;flex-basis:27px}header .languages button,header .languages a{width:30px;flex-basis:30px}}
