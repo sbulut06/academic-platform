@@ -195,3 +195,15 @@ footer .footer-social svg{width:21px;height:21px;display:block}
  footer .footer-copy{font-size:11px;line-height:1.5;text-wrap:balance}
 }
 @media(max-width:350px){header,main,footer{padding-inline:12px}header .brand{font-size:15px}header .logo{width:27px;height:27px;flex-basis:27px}header .languages button,header .languages a{width:30px;flex-basis:30px}}
+
+/* Compact mobile navigation: two balanced rows within one surface. */
+@media(max-width:640px){
+ header{gap:10px;padding-bottom:8px}
+ header nav{grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+ header nav>*{grid-column:span 3;min-height:40px;font-size:12px;padding:5px 3px;border-radius:8px}
+ header nav>*:nth-child(1){grid-column:span 4}
+ header nav>*:nth-child(2){grid-column:span 8}
+ header nav>*:nth-child(3),header nav>*:nth-child(4),header nav>*:nth-child(5){grid-column:span 4}
+ header nav>*:nth-child(2){white-space:nowrap;overflow-wrap:normal}
+ header+main{padding-top:8px}
+}
