@@ -17,12 +17,14 @@ export PGSSLMODE=verify-full
 export PGPORT="${PGPORT:-5432}" PGDATABASE="${PGDATABASE:-postgres}"
 # Do not accept credentials through command-line arguments or inherited plaintext environment values.
 unset PGPASSWORD PGSERVICE PGSERVICEFILE PGOPTIONS PGHOSTADDR
-for tool in pg_dump pg_restore gpg; do command -v "$tool" >/dev/null || { echo "Missing required tool: $tool" >&2; exit 2; }; done
+for tool in pg_dump pg_restore gpg sha256sum; do command -v "$tool" >/dev/null || { echo "Missing required tool: $tool" >&2; exit 2; }; done
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
 final="$outdir/academic-compass-$stamp.pgdump.gpg"
 partial="$final.partial"
-[[ ! -e "$final" && ! -e "$partial" ]] || { echo "Backup already exists." >&2; exit 2; }
-trap 'rm -f -- "$partial"' EXIT
+checksum="$final.sha256"
+checksum_partial="$checksum.partial"
+[[ ! -e "$final" && ! -e "$partial" && ! -e "$checksum" && ! -e "$checksum_partial" ]] || { echo "Backup already exists." >&2; exit 2; }
+trap 'rm -f -- "$partial" "$checksum_partial"' EXIT
 # One consistent snapshot: application schemas plus Supabase Auth. Dump contains personal data,
 # password hashes and possibly auth-sensitive material; never write the plaintext to disk.
 pg_dump --format=custom --schema=public --schema=ac_ingest --schema=ac_security --schema=auth --password \
