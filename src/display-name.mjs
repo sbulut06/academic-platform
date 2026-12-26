@@ -1,1 +1,0 @@
-export function displayName(user){const m=user?.user_metadata||{};return [m.ac_first_name,m.ac_last_name].filter(v=>typeof v==='string'&&v.trim()).map(v=>v.trim().slice(0,60)).join(' ')||user?.email||''}

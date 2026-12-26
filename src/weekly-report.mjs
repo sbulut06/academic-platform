@@ -30,7 +30,7 @@ export async function sendWeeklyReport(event,env,request=fetch){
  'Published opportunities with upcoming dated deadlines: '+total,
  'Closing within the next 7 days: '+closing,
  'Active opportunities whose source was checked in the last 7 days: '+newlyChecked,
- '', 'Review queue and private metrics: https://academic-compass.org/account',
+ '', 'Review queue and private metrics: use the existing authorised Supabase project dashboard; no public admin page.',
  'Counts describe the public catalogue; no visitor or account information is included.'
  ].join('\n')});
  return {sent:true};

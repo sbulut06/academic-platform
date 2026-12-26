@@ -1,4 +1,6 @@
 # Privacy and public account release gate
+
+> Historical account configuration and evidence. The account-free staging transition supersedes the proposed public account launch. See [account retirement](account-retirement.md); outstanding provider and retention obligations remain applicable.
 23 December 2026. Comparison: Regulation (EU) 2016/679 Articles 5, 6, 12–14, 17, 20, 21, 28, 32, 44–49; Finland Data Protection Ombudsman; EURAXESS privacy statement; Academic Positions privacy policy. Do not copy their policy or assume their legal basis applies.
 - Before enabling public registration, record data purposes and legal basis, provider processing agreements and transfer assessment; confirm actual database region, log and backup periods. Record retention schedule (owner approved 23 December 2026: closed-test review at end of test; closed enquiries deleted within 12 months except documented legal obligations or claims). Owner must implement regular mailbox review and verify deletion.
 - Verify Google production support address, scopes, consent screen, email sender and rate limits. No personal Gmail shown to external OAuth users.

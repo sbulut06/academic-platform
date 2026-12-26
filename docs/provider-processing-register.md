@@ -1,5 +1,7 @@
 # Provider processing and international-transfer register
 
+> Historical account configuration and evidence. The account-free staging transition supersedes the proposed public account launch. See [account retirement](account-retirement.md); outstanding provider and retention obligations remain applicable.
+
 Status checked: 26 December 2026. This is an evidence register, not a claim of GDPR certification or completed legal review.
 
 ## Current providers

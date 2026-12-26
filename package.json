@@ -3,15 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "test": "node --test tests/contact.test.mjs tests/field-filter.test.mjs tests/recommend.test.mjs tests/planning.test.mjs tests/weekly-report.test.mjs && node --test tests/opportunity-route.test.mjs",
-    "test:browser": "node --test tests/browser.test.mjs",
-    "build:account": "esbuild src/account.js --bundle --platform=browser --format=esm --minify --outfile=public/account.js && esbuild src/session.js --bundle --platform=browser --format=esm --minify --outfile=public/session.js"
+    "test": "node --test tests/contact.test.mjs tests/field-filter.test.mjs tests/weekly-report.test.mjs tests/opportunity-route.test.mjs tests/local-saved.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs"
   },
   "devDependencies": {
-    "esbuild": "0.28.2",
     "playwright": "1.62.1"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "2.121.0"
   }
 }

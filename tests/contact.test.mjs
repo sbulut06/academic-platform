@@ -15,9 +15,9 @@ globalThis.fetch=async()=>new Response(JSON.stringify({success:true,hostname:'ot
 globalThis.fetch=async()=>new Response(JSON.stringify({success:true,hostname:'academic-compass.org',action:'contact'}));assert.equal((await worker.fetch(req(data),env)).status,200);assert.equal(sent,1);assert.equal((await worker.fetch(req({...data,kind:'feedback'}),env)).status,200);assert.equal(sent,2);
 assert.equal((await worker.fetch(req({...data,message:'x'.repeat(13000)}),env)).status,400);
 for(const path of ['/account','/account.html','/account.js','/account/'])assert.equal((await worker.fetch(new Request('https://academic-compass.org'+path),fallback)).status,404);
-assert.equal((await worker.fetch(new Request('https://academic-compass.org/account.html'),{...fallback,ACCOUNT_TEST_READY:'true'})).status,200);
+assert.equal((await worker.fetch(new Request('https://academic-compass.org/account.html'),{...fallback,ACCOUNT_TEST_READY:'true'})).status,404);
 assert.equal((await worker.fetch(new Request('https://academic-platform.sbulut1923.workers.dev/account.html'),{...fallback,ACCOUNT_TEST_READY:'true'})).status,404);
-console.log('Contact, redirect and closed-account gate tests passed');
+console.log('Contact, redirect and retired-account gate tests passed');
 
 // The deployed CSP must permit Turnstile's script, challenge iframe and verification requests.
 const staticHeaders=(await import('node:fs/promises')).readFile(new URL('../public/_headers',import.meta.url),'utf8');
@@ -25,7 +25,7 @@ const csp=await staticHeaders;
 assert.match(csp,/script-src[^;]*https:\/\/challenges\.cloudflare\.com/);
 assert.match(csp,/connect-src[^;]*https:\/\/challenges\.cloudflare\.com/);
 assert.match(csp,/frame-src https:\/\/challenges\.cloudflare\.com/);
-for (const [path,env] of [['/contact.html',fallback],['/account.html',{...fallback,ACCOUNT_TEST_READY:'true'}]]) {
+for (const [path,env] of [['/contact.html',fallback]]) {
  const response=await worker.fetch(new Request('https://academic-compass.org'+path),env);
  const policy=response.headers.get('content-security-policy')||'';
  assert.match(policy,/script-src[^;]*https:\/\/challenges\.cloudflare\.com/);
