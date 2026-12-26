@@ -34,4 +34,7 @@ pg_dump --format=custom --schema=public --schema=ac_ingest --schema=ac_security 
 gpg --decrypt "$partial" | pg_restore --list >/dev/null
 # Move only after both commands succeed. This is format verification, not a restore test.
 mv -- "$partial" "$final"
-printf 'Encrypted archive verified: %s\n' "$final"
+sha256sum -- "$final" > "$checksum_partial"
+mv -- "$checksum_partial" "$checksum"
+sha256sum --check --status "$checksum"
+printf 'Encrypted archive verified: %s\nSHA-256 sidecar: %s\n' "$final" "$checksum"
