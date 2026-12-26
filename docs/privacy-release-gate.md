@@ -5,6 +5,7 @@
 - Verify data access/export, deletion including auth identities, profile and saved rows, session revocation and backups; never delete the live owner as a test.
 - Keep CV upload off. Recommendations are keyword-based only. No high-impact decisions.
 - No analytics collection on account/contact pages until purpose, privacy notice, provider policy and technical safeguards are verified.
+- Supabase organization is currently on the Free plan. Supabase documents that leaked-password protection (HaveIBeenPwned check) is Pro+ only, and the Free plan does not include automatic database backups. Do not claim either feature is enabled. Keep app-side password guidance, email verification, CAPTCHA/rate limiting and owner-account MFA as compensating controls; controller must set the server-side minimum password length/complexity in Auth settings where available. The first manual encrypted backup and isolated restore remain mandatory before the production release.
 
 
 ## Provider evidence register
