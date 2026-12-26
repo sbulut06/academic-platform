@@ -20,6 +20,12 @@ Status checked: 26 December 2026. This is an evidence register, not a claim of G
 5. Keep a dated evidence copy in the controller's private records. Do not commit signed contracts, personal correspondence or account credentials to this public repository.
 6. Reconcile this register with the public Privacy Notice and the actual enabled product configuration before public registration is enabled.
 
+## Current security configuration observations
+
+- Supabase organization plan was read as Free on 26 December 2026. Official Supabase documentation states leaked-password protection is available on Pro and above; it is not configurable on the current Free plan. The project therefore cannot claim HaveIBeenPwned password screening. Official plan references: https://supabase.com/docs/guides/auth/password-security and https://supabase.com/pricing.
+- Supabase Free does not provide automatic database backups. The project must use the manual encrypted local backup procedure and prove an isolated restore before public launch. Official references: https://supabase.com/kb/faqs/platform/free-plan-backups and https://supabase.com/docs/guides/platform/backups.
+- Supabase dashboard showed an authenticator MFA method configured with 10 recovery codes available. GitHub account page showed SMS/Text message successfully configured. Cloudflare MFA status was not independently verified in the available read-only panel context. Owner reports all three accounts' MFA setup is complete; retain that as an owner assertion until Cloudflare's account security page is checked.
+
 ## Release decision
 
 Public registration remains closed by default until the controller has reviewed and recorded the evidence above, verified lawful bases and retention, tested account export/deletion and live email/OAuth with disposable identities, and approved the release. A database region, a successful code test, or a provider's generic privacy page is not proof that all GDPR processor and transfer obligations are satisfied.
