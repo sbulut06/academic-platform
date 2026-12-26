@@ -55,9 +55,9 @@ begin
      source_checked_at,review_status,tags)
   values
     (public_id,c.title,'funding',c.organizer,'United States','unknown',
-     'This opportunity was automatically checked against the official Grants.gov search and detail records. The official record confirms that the notice is posted, the deadline matches, and a higher-education applicant category is listed. This is not a guarantee of individual or international eligibility. Applicants must read the official notice for applicant restrictions, eligible institutions, costs, and submission requirements.',
+     'This opportunity was automatically checked against the official Grants.gov search and detail records. The official record confirms that the notice is posted, the deadline matches, and an eligible higher-education institution applicant category is listed. This is institution-level funding information, not confirmation that an individual student or researcher can apply directly. Applicants must read the official notice for institution, country, partnership, individual, cost, and submission restrictions.',
      c.source_url,c.deadline,now(),'published',
-     array['research funding','official-source-verified','eligibility-check-required'])
+     array['research funding','institutional-applicant','official-source-verified','eligibility-check-required'])
   on conflict (id) do nothing;
 
   if exists(select 1 from public.ac_opportunities where id=public_id and review_status='published') then
