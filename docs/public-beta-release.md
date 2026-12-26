@@ -1,4 +1,6 @@
 # Public beta release gate
+
+> Historical account configuration and evidence. The account-free staging transition supersedes the proposed public account launch. See [account retirement](account-retirement.md); outstanding provider and retention obligations remain applicable.
 - Keep Supabase new signups disabled; Google OAuth remains Testing until Branding, domain ownership and verification requirements are satisfied. Use a project-controlled support address; do not expose the owner's personal Gmail without explicit approval.
 - Create dedicated free Cloudflare Turnstile widget for academic-compass.org. Place its secret in Supabase Auth CAPTCHA provider settings (never in repository/client). Set only its public sitekey as Worker AUTH_TURNSTILE_SITEKEY. With PUBLIC_SIGNUP_READY unset, deploy AUTH_CAPTCHA_READY=true, enable Supabase CAPTCHA, then test password login, recovery, Google login and contact widget independence. Roll back toggles together if necessary.
 - Confirm email remains on; anonymous and manual linking remain off. Check allowed site URL/redirects and Resend SMTP, no paid billing. Verify free quota, set conservative per-hour email and per-IP limits; monitor usage. Supabase leaked-password protection is plan-dependent; require at least 12 chars server-side and never pay without approval.

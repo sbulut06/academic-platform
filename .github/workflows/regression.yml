@@ -17,10 +17,10 @@ jobs:
         with:
           node-version: '24'
       - run: npm test
+      - name: Validate encrypted backup script syntax
+        run: bash -n tools/backup-local.sh
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm run build:account
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
-      - run: node --test tests/account.test.mjs tests/account-deletion.test.mjs tests/account-signup.test.mjs
 
 

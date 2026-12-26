@@ -1,10 +1,26 @@
 # Release procedure
-Production is the existing Cloudflare Git integration on branch test. Develop on staging, which is not the production branch. Run npm test and npm run test:browser / the Regression checks workflow on staging; verify successful browser tests before merging into test. Do not configure production credentials or deploy from staging. Browser tests use local synthetic data and mocked API requests, no live database or email changes. Test production read-only after release.
 
-As of 26 December 2026, the test branch has protected pull requests, required checks and up-to-date branches. No direct or forced production pushes; do not bypass protections. Do not require a separate approval from the sole maintainer unless another eligible reviewer is available.
+## Branches and deployment
+Production is the existing Cloudflare Worker integration on branch `test`. Develop on `staging`, then use a pull request into `test`. The `test` branch is protected; do not push directly, force-push, or bypass required protections. Do not configure production credentials or deploy from `staging`.
 
-Keep contact fail-closed if Turnstile, destination or secret bindings are missing; never expose keys. Free email sending supports verified recipients only. Keep the public notice aligned with actual processing, provider arrangements, retention and transfer safeguards; controller maintains a private operations register.
+Before release, verify:
+1. `npm test` passes.
+2. `npm ci --ignore-scripts --no-audit --no-fund` completes. No account bundle is built.
+3. `npm run test:browser` passes with local save/status persistence and no auth requests.
+4. GitHub Regression checks and CodeQL checks pass on the exact PR head commit.
+5. Cloudflare preview/build status is understood. A failed preview is not a successful deployment and must not be silently ignored.
+6. Review the diff for secrets, personal data, accidental SQL/migration changes and unrelated UI changes.
 
-Public membership and self-service account deletion are now available. Before changes to Auth, validate exact redirect URLs, CAPTCHA, email verification, reset, Google consent screen, cross-user isolation, account deletion, expired sessions and private history. Google OAuth credentials belong exclusively in Supabase Auth provider settings (not GitHub). Never test deletion with a real member or owner account. Live mail/OAuth end-to-end testing requires a disposable identity.
+After merge, confirm the expected production deployment and perform read-only smoke tests of the public catalogue, navigation, contact page and retired account route (404). Do not run live deletion, signup, email or OAuth tests against real users.
 
-Use docs/backup-recovery.md for manual encrypted backup and isolated restore checks. Do not add a paid backup service without owner authorization or store dumps in the repository.
+## Account retirement
+
+Follow [the retirement plan](account-retirement.md). No production merge/deploy, provider Auth changes, secrets changes or deletion of legacy records without explicit controller approval. Preserve existing ingestion, private processing and the contact service.
+
+## Privacy and data protection
+Keep the public Privacy Notice aligned with actual processing, provider agreements, data locations, international-transfer safeguards, retention and deletion behavior. Provider request logs and backups follow provider retention periods. Do not claim GDPR certification or EEA-only processing without evidence.
+
+Keep CV upload off. There are no account-based recommendations or automated eligibility decisions. Do not add analytics trackers without a separate purpose, notice and technical review.
+
+## Backups and recovery
+Use [backup-recovery.md](backup-recovery.md). The current plan requires a controller-run encrypted backup on a trusted private device and a restore rehearsal in an isolated environment. The script and runbook are prepared; the first live backup and restore have not been completed. Do not add paid backup services, automated backup workflows or credentials to CI without explicit approval.

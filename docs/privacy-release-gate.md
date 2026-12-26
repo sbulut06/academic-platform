@@ -1,7 +1,19 @@
 # Privacy and public account release gate
+
+> Historical account configuration and evidence. The account-free staging transition supersedes the proposed public account launch. See [account retirement](account-retirement.md); outstanding provider and retention obligations remain applicable.
 23 December 2026. Comparison: Regulation (EU) 2016/679 Articles 5, 6, 12–14, 17, 20, 21, 28, 32, 44–49; Finland Data Protection Ombudsman; EURAXESS privacy statement; Academic Positions privacy policy. Do not copy their policy or assume their legal basis applies.
 - Before enabling public registration, record data purposes and legal basis, provider processing agreements and transfer assessment; confirm actual database region, log and backup periods. Record retention schedule (owner approved 23 December 2026: closed-test review at end of test; closed enquiries deleted within 12 months except documented legal obligations or claims). Owner must implement regular mailbox review and verify deletion.
 - Verify Google production support address, scopes, consent screen, email sender and rate limits. No personal Gmail shown to external OAuth users.
 - Verify data access/export, deletion including auth identities, profile and saved rows, session revocation and backups; never delete the live owner as a test.
 - Keep CV upload off. Recommendations are keyword-based only. No high-impact decisions.
 - No analytics collection on account/contact pages until purpose, privacy notice, provider policy and technical safeguards are verified.
+- Supabase organization is currently on the Free plan. Supabase documents that leaked-password protection (HaveIBeenPwned check) is Pro+ only, and the Free plan does not include automatic database backups. Do not claim either feature is enabled. Keep app-side password guidance, email verification, CAPTCHA/rate limiting and owner-account MFA as compensating controls; controller must set the server-side minimum password length/complexity in Auth settings where available. The first manual encrypted backup and isolated restore remain mandatory before the production release.
+
+
+## Provider evidence register
+The provider-by-provider evidence checklist is maintained in [provider-processing-register.md](provider-processing-register.md). Public registration must remain closed until the controller has reviewed and recorded current DPAs, subprocessors, processing locations, transfer safeguards and retention for each enabled service. The existence of this checklist does not mean the contracts or transfer assessments have been verified.
+
+## Database access verification (26 December 2026)
+- All seven `ac_ingest` tables have RLS enabled and no `USAGE` privilege on the schema for `anon` or `authenticated`; those roles also have no table privileges. The `ac_security.deletion_intents` table has no `anon` or `authenticated` table privileges. The security-definer account deletion and admin overview functions require an authenticated session; admin overview checks membership in the private admin table. The Supabase linter's eight `RLS enabled, no policy` notices are therefore intentional for these non-exposed private tables, not evidence of public table access.
+- `public.ac_profiles` and `public.ac_saved` remain accessible only to authenticated users under owner-scoped policies; `anon` has no table access. `public.ac_opportunities` is read-only to `anon` and `authenticated` under the single consolidated public-read policy. No client role has insert/update privileges on the public catalogue.
+- The duplicate permissive SELECT policies were consolidated and the two missing foreign-key indexes were applied through migration `20261226013738_consolidate_public_opportunity_read_and_fk_indexes`. Post-migration linter no longer reports duplicate SELECT policies or unindexed foreign keys. New indexes are expected to show unused on this low-volume dataset until FK lookups occur.

@@ -16,4 +16,6 @@ Official references:
 - https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore
 - https://supabase.com/kb/troubleshooting/migrating-auth-users-between-projects
 
+The backup script now writes a SHA-256 sidecar after validating the encrypted archive with `pg_restore --list`. The checksum detects later file corruption but is not a substitute for the GPG integrity check or an isolated restore.
+
 Status: script and procedure prepared; actual backup/restore require the controller's local connection and have not yet been performed.

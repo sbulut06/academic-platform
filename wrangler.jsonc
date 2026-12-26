@@ -21,7 +21,11 @@
     }
   ],
   "keep_vars": true,
-  "triggers": {"crons": ["15 5,6 * * MON"]},
+  "triggers": {
+    "crons": [
+      "15 5,6 * * MON"
+    ]
+  },
   "send_email": [
     {
       "name": "EMAIL",
@@ -30,8 +34,10 @@
       ]
     }
   ],
-  "build": {
-    "command": "npm ci --ignore-scripts --no-audit --no-fund && npm run build:account"
+  "previews": {
+    "vars": {
+      "CONTACT_READY": "false"
+    },
+    "send_email": []
   }
 }
-
