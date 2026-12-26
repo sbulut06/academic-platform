@@ -11,7 +11,7 @@ set search_path=''
 as $$
 declare
   c ac_ingest.candidates%rowtype;
-  public_id text;
+  v_public_id text;
 begin
   if new.source <> 'grants_gov'
      or new.outcome <> 'metadata_match'
@@ -48,24 +48,24 @@ begin
     return new;
   end if;
 
-  public_id := 'grants-gov-' || c.external_id;
+  v_public_id := 'grants-gov-' || c.external_id;
 
   insert into public.ac_opportunities
     (id,title,category,organizer,country,mode,summary,source_url,deadline,
      source_checked_at,review_status,tags)
   values
-    (public_id,c.title,'funding',c.organizer,'United States','unknown',
+    (v_public_id,c.title,'funding',c.organizer,'United States','unknown',
      'This opportunity was automatically checked against the official Grants.gov search and detail records. The official record confirms that the notice is posted, the deadline matches, and an eligible higher-education institution applicant category is listed. This is institution-level funding information, not confirmation that an individual student or researcher can apply directly. Applicants must read the official notice for institution, country, partnership, individual, cost, and submission restrictions.',
      c.source_url,c.deadline,now(),'published',
      array['research funding','institutional-applicant','official-source-verified','eligibility-check-required'])
   on conflict (id) do nothing;
 
-  if exists(select 1 from public.ac_opportunities where id=public_id and review_status='published') then
+  if exists(select 1 from public.ac_opportunities where id=v_public_id and review_status='published') then
     update ac_ingest.candidates
        set state='approved',
            review_note='Automatically published after official detail metadata match. Individual and international eligibility remain subject to the official notice.',
            reviewed_at=now(),
-           public_id=public_id
+           public_id=v_public_id
      where source=c.source and external_id=c.external_id and state='pending';
   end if;
   return new;
