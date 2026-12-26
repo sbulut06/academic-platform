@@ -25,10 +25,14 @@ test-results/
 coverage/
 
 # Local database backups and encrypted archives
-*.sql
+.backups/
+backups/
 *.dump
 *.pgdump
 *.backup
+*.backup.sql
+*.dump.sql
+*.sql.gz
 *.gpg
 *.age
 *.partial
