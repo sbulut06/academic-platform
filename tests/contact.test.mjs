@@ -25,6 +25,13 @@ const csp=await staticHeaders;
 assert.match(csp,/script-src[^;]*https:\/\/challenges\.cloudflare\.com/);
 assert.match(csp,/connect-src[^;]*https:\/\/challenges\.cloudflare\.com/);
 assert.match(csp,/frame-src https:\/\/challenges\.cloudflare\.com/);
+for (const [path,env] of [['/contact.html',fallback],['/account.html',{...fallback,ACCOUNT_TEST_READY:'true'}]]) {
+ const response=await worker.fetch(new Request('https://academic-compass.org'+path),env);
+ const policy=response.headers.get('content-security-policy')||'';
+ assert.match(policy,/script-src[^;]*https:\/\/challenges\.cloudflare\.com/);
+ assert.match(policy,/connect-src[^;]*https:\/\/challenges\.cloudflare\.com/);
+ assert.match(policy,/frame-src https:\/\/challenges\.cloudflare\.com/);
+}
 
 // Both privacy languages must identify the actual correspondence processor.
 const privacy=(await import('node:fs/promises')).readFile(new URL('../public/privacy.html',import.meta.url),'utf8');
