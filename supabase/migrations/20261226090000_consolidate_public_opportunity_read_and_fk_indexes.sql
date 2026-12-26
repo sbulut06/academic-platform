@@ -31,8 +31,7 @@ using (
 
 -- Cover the two FK lookup paths flagged by the Supabase performance advisor.
 create index if not exists candidates_public_id_idx
-  on ac_ingest.candidates (public_id)
-  where public_id is not null;
+  on ac_ingest.candidates (public_id);
 
 create index if not exists runs_source_idx
   on ac_ingest.runs (source);
