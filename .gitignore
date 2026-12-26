@@ -1,0 +1,40 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.pgpass
+.pg_service.conf
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.cache/
+.wrangler/
+.esbuild/
+
+# Test output
+playwright-report/
+test-results/
+coverage/
+
+# Local database backups and encrypted archives
+*.sql
+*.dump
+*.pgdump
+*.backup
+*.gpg
+*.age
+*.partial
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
