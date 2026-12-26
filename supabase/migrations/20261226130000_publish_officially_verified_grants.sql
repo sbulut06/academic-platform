@@ -27,6 +27,7 @@ begin
   for update;
 
   if not found or c.state <> 'pending'
+     or not exists(select 1 from ac_ingest.sources src where src.source=c.source and src.enabled)
      or c.deadline is distinct from new.detail_deadline
      or c.deadline <= current_date
      or c.last_seen < now() - interval '14 days'
