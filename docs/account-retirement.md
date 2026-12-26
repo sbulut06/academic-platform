@@ -19,3 +19,6 @@ The current `public.ac_opportunities` SELECT policy for anon and authenticated p
 6. Reconcile provider DPAs, retention, international transfer safeguards and controller obligations, including Cloudflare, Supabase and Resend; Google remains a former test provider. Account-free hosting is not exempt from GDPR. See provider processing register. Keep public privacy notice accurate and maintain rights/incident response.
 
 References: https://supabase.com/docs/guides/api/securing-your-api ; https://supabase.com/docs/guides/auth/sessions ; https://eur-lex.europa.eu/eli/reg/2016/679/oj ; https://tietosuoja.fi/en/.
+
+## Database cutover verification (26 December 2026)
+The recorded migration `20261226122426_retire_membership_client_access_preserve_records.sql` was applied after controller approval. The catalogue still returns 80 visible records for both anonymous and authenticated roles; legacy account-table and RPC grants are revoked, including the private security schema grant. Existing identity, profile and saved records were preserved (counts checked before and after). No secret, billing, or ingestion configuration changed. Remaining identity-provider configuration and legacy data retention must be reviewed separately; do not reapply the migration automatically to production.
