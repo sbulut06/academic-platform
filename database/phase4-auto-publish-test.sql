@@ -20,7 +20,7 @@ begin
   if not exists(select 1 from public.ac_opportunities where id='grants-gov-'||eid and review_status='published' and source_url='https://www.grants.gov/search-results-detail/'||eid) then
     raise exception 'Verified candidate was not automatically published';
   end if;
-  if not exists(select 1 from public.ac_opportunities where id='grants-gov-'||eid and summary ilike '%not a guarantee of individual or international eligibility%') then
+  if not exists(select 1 from public.ac_opportunities where id='grants-gov-'||eid and summary ilike '%not confirmation that an individual student or researcher can apply directly%') then
     raise exception 'Eligibility caveat missing';
   end if;
 end;
