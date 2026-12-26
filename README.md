@@ -22,7 +22,7 @@ Academic Compass is an independent, free and ad-free academic opportunity discov
 - Members can access only their own profile and saved records. Account deletion derives the target from the authenticated session and requires re-authentication plus explicit `DELETE` confirmation.
 - Contact and signup protections use Cloudflare Turnstile when their corresponding account/contact gates are enabled. Secrets belong in provider settings, never in the repository or client bundle.
 - The project does not install client-side analytics trackers. Provider request/security logs and provider backups may still process technical data under their own retention policies.
-- Review the [Privacy Notice](https://academic-compass.org/privacy) and [Terms](https://academic-compass.org/terms) before using account functions.
+- Review the [Privacy Notice](https://academic-compass.org/privacy) and [Terms](https://academic-compass.org/terms) before using account functions. Provider DPA and international-transfer evidence is tracked separately in [provider processing register](docs/provider-processing-register.md).
 
 ## Development and release
 - Production is the existing Cloudflare Worker integration on branch `test`. Develop on `staging`; release through a reviewed pull request after automated checks pass.
