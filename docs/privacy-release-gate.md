@@ -5,3 +5,7 @@
 - Verify data access/export, deletion including auth identities, profile and saved rows, session revocation and backups; never delete the live owner as a test.
 - Keep CV upload off. Recommendations are keyword-based only. No high-impact decisions.
 - No analytics collection on account/contact pages until purpose, privacy notice, provider policy and technical safeguards are verified.
+
+
+## Provider evidence register
+The provider-by-provider evidence checklist is maintained in [provider-processing-register.md](provider-processing-register.md). Public registration must remain closed until the controller has reviewed and recorded current DPAs, subprocessors, processing locations, transfer safeguards and retention for each enabled service. The existence of this checklist does not mean the contracts or transfer assessments have been verified.
