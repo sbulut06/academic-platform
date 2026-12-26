@@ -30,6 +30,15 @@
       ]
     }
   ],
+  "previews": {
+    "vars": {
+      "ACCOUNT_TEST_READY": "false",
+      "AUTH_CAPTCHA_READY": "false",
+      "PUBLIC_SIGNUP_READY": "false",
+      "CONTACT_READY": "false"
+    },
+    "send_email": []
+  },
   "build": {
     "command": "npm ci --ignore-scripts --no-audit --no-fund && npm run build:account"
   }
