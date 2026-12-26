@@ -19,6 +19,13 @@ assert.equal((await worker.fetch(new Request('https://academic-compass.org/accou
 assert.equal((await worker.fetch(new Request('https://academic-platform.sbulut1923.workers.dev/account.html'),{...fallback,ACCOUNT_TEST_READY:'true'})).status,404);
 console.log('Contact, redirect and closed-account gate tests passed');
 
+// The deployed CSP must permit Turnstile's script, challenge iframe and verification requests.
+const staticHeaders=(await import('node:fs/promises')).readFile(new URL('../public/_headers',import.meta.url),'utf8');
+const csp=await staticHeaders;
+assert.match(csp,/script-src[^;]*https:\/\/challenges\.cloudflare\.com/);
+assert.match(csp,/connect-src[^;]*https:\/\/challenges\.cloudflare\.com/);
+assert.match(csp,/frame-src https:\/\/challenges\.cloudflare\.com/);
+
 // Both privacy languages must identify the actual correspondence processor.
 const privacy=(await import('node:fs/promises')).readFile(new URL('../public/privacy.html',import.meta.url),'utf8');
 const notice=await privacy;
