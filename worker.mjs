@@ -5,7 +5,7 @@ const kinds=new Set(['general','opportunity','report','privacy','support','partn
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const enabled=e=>Boolean(e.EMAIL&&e.CONTACT_EMAIL&&e.TURNSTILE_SECRET&&e.TURNSTILE_SITEKEY&&e.CONTACT_READY==='true');
 async function boundedBody(req){const reader=req.body?.getReader();if(!reader)throw Error();let size=0;const chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>12000){await reader.cancel();throw Error()}chunks.push(value)}const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length}return JSON.parse(new TextDecoder().decode(bytes))}
-export default {async scheduled(event,env){await sendWeeklyReport(event,env)},async fetch(req,env){const u=new URL(req.url);
+async function handleRequest(req,env){const u=new URL(req.url);
 if(u.hostname==='www.'+DOMAIN){u.hostname=DOMAIN;u.protocol='https:';return Response.redirect(u.toString(),308)}
 const opportunity=await opportunityRoute(req);if(opportunity)return opportunity;
 const accountPath=/^\/account(?:\.html|\.js|\/)?$/i.test(u.pathname);
@@ -20,5 +20,19 @@ await env.EMAIL.send({to:env.CONTACT_EMAIL,from:'contact@'+DOMAIN,subject:'Acade
 }catch{return json({error:'delivery'},502)}}
 if(u.pathname.startsWith('/api/'))return json({error:'not_found'},404);
 const response=await env.ASSETS.fetch(req);if(accountPath){const headers=new Headers(response.headers);headers.set('Cache-Control','no-store');headers.set('X-Robots-Tag','noindex, nofollow');headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com https://nqvjqnrgmqtfgjsxrllk.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");return new Response(response.body,{status:response.status,headers})}if(u.pathname==='/contact.html'||u.pathname==='/contact'){const headers=new Headers(response.headers);headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com https://nqvjqnrgmqtfgjsxrllk.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");return new Response(response.body,{status:response.status,headers})}return response;
-}};
+}
 
+export default {
+ async scheduled(event,env){await sendWeeklyReport(event,env)},
+ async fetch(req,env){
+  const u=new URL(req.url);
+  const response=await handleRequest(req,env);
+  const headers=new Headers(response.headers);
+  // Apply consistent browser protections to Worker-generated and static responses.
+  const baseline={'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Referrer-Policy':'strict-origin-when-cross-origin'};
+  for(const [name,value] of Object.entries(baseline))if(!headers.has(name))headers.set(name,value);
+  if(u.protocol==='https:'&&(u.hostname===DOMAIN||u.hostname==='www.'+DOMAIN))headers.set('Strict-Transport-Security','max-age=31536000');
+  if(/^\/account(?:\.html|\.js|\/)?$/i.test(u.pathname))headers.set('Referrer-Policy','no-referrer');
+  return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+ }
+};

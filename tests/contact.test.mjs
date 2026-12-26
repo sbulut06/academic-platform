@@ -25,3 +25,15 @@ const notice=await privacy;
 assert.match(notice,/private Academic Compass inbox hosted by Resend/);
 assert.match(notice,/Resendin ylläpitämään Academic Compassin yksityiseen postilaatikkoon/);
 assert.doesNotMatch(notice,/owner's Gmail inbox|ylläpitäjän Gmail-postilaatikko/);
+
+
+// The production domain receives HSTS on static, API, redirect and dynamic responses.
+for(const path of ['/','/account','/api/auth-config','/api/nonexistent','/opportunities/invalid%20id']){
+ const result=await worker.fetch(new Request('https://academic-compass.org'+path),{...fallback,ACCOUNT_TEST_READY:'true'});
+ assert.equal(result.headers.get('strict-transport-security'),'max-age=31536000');
+ assert.equal(result.headers.get('x-frame-options'),'DENY');
+ assert.equal(result.headers.get('x-content-type-options'),'nosniff');
+ if(path==='/account'){assert.equal(result.headers.get('referrer-policy'),'no-referrer');assert.equal(result.headers.get('cache-control'),'no-store');}
+}
+const canonical=await worker.fetch(new Request('https://www.academic-compass.org/'),fallback);assert.equal(canonical.headers.get('strict-transport-security'),'max-age=31536000');
+const preview=await worker.fetch(new Request('https://academic-platform.sbulut1923.workers.dev/'),fallback);assert.equal(preview.headers.get('strict-transport-security'),null);
