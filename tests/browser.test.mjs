@@ -19,7 +19,8 @@ const count=async n=>assert.equal(await page.locator('#cards article').count(),n
 await page.locator('#country').selectOption('Netherlands');await count(2);
 await page.locator('#field-filter summary').click();await page.locator('#field-6').check();await count(2);
 await page.locator('#field-1').check();await count(2);
-await page.locator('#field-all').click();await count(2);
+await page.locator('#field-all').press('Enter');await count(2);
+assert(await page.evaluate(()=>!document.querySelector('#field-filter').open && document.activeElement===document.querySelector('#field-filter summary')));
 assert.equal(await page.locator('#field-count').innerText(),'All research fields');
 await page.locator('#query').fill('humanities');await count(1);
 await page.locator('#reset').click();await count(4);
